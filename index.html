@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gratuities Sheet — Town Lodge Bellville</title>
+  <style>
+    :root {
+      --tl-blue: #3B3FB6;
+      --tl-blue-dark: #26296A;
+      --tl-dark: #1E293B;
+      --tl-slate: #475569;
+      --tl-muted: #64748B;
+      --tl-bg: #F1F5F9;
+      --tl-card: #FFFFFF;
+      --tl-border: #CBD5E1;
+      --tl-soft: #F8FAFC;
+      --tl-group: #E2E8F0;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 6mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    body {
+      background: var(--tl-bg);
+      color: var(--tl-dark);
+      padding: 10px;
+    }
+
+    .sheet {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--cl-card);
+      border: 1px solid var(--cl-border);
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+    }
+
+    /* Header */
+    .brand-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 14px;
+      border-bottom: 3px solid var(--cl-red);
+      background: #FFFFFF;
+      flex-wrap: wrap;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-left img {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-fallback {
+      display: none;
+      background: var(--cl-red);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.65rem;
+      line-height: 1.1;
+      padding: 5px 7px;
+      border-radius: 4px;
+      text-align: center;
+    }
+
+    .hotel-name { font-size: 0.96rem; font-weight: 800; }
+    .hotel-sub { font-size: 0.7rem; color: var(--cl-muted); }
+
+    .toolbar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    button {
+      border: none;
+      border-radius: 6px;
+      padding: 6px 11px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-print { background: var(--cl-red); color: #FFFFFF; }
+    .btn-print:hover { background: var(--cl-red-dark); }
+    .btn-lock { background: #0F172A; color: #FFFFFF; }
+    .btn-lock.unlocked { background: #0F766E; }
+    .btn-add { background: #E2E8F0; color: var(--cl-dark); padding: 2px 7px; font-size: 0.68rem; }
+    .btn-del { background: #FEE2E2; color: #991B1B; padding: 2px 6px; font-size: 0.66rem; }
+
+    /* Meta & Shift Totals */
+    .meta-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      padding: 8px 14px;
+      background: var(--cl-soft);
+      border-bottom: 1px solid var(--cl-border);
+    }
+
+    .shift-box {
+      border: 1px solid var(--cl-border);
+      border-radius: 6px;
+      padding: 6px 8px;
+      background: #FFFFFF;
+    }
+
+    .shift-box label {
+      display: block;
+      font-size: 0.67rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--cl-slate);
+      margin-bottom: 3px;
+    }
+
+    .input-wrap {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--cl-border);
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .prefix {
+      padding: 4px 7px;
+      background: #E2E8F0;
+      font-weight: 800;
+      font-size: 0.78rem;
+    }
+
+    .input-wrap input {
+      width: 100%;
+      border: none;
+      outline: none;
+      padding: 4px 7px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .date-input {
+      width: 100%;
+      padding: 5px 7px;
+      border: 1px solid var(--cl-border);
+      border-radius: 5px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #FFFFFF;
+    }
+
+    .round-note {
+      margin-top: 3px;
+      font-size: 0.63rem;
+      color: var(--cl-muted);
+    }
+
+    /* Table */
+    .table-wrap {
+      padding: 8px 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      background: var(--cl-dark);
+      color: #FFFFFF;
+      font-size: 0.69rem;
+      text-transform: uppercase;
+      padding: 5px 6px;
+      border: 1px solid var(--cl-dark);
+      text-align: left;
+    }
+
+    th.center, td.center { text-align: center; }
+    th.right, td.right { text-align: right; }
+
+    td {
+      padding: 3px 6px;
+      border: 1px solid #CBD5E1;
+      font-size: 0.75rem;
+      vertical-align: middle;
+    }
+
+    tr.cat-row td {
+      background: var(--cl-group);
+      font-weight: 800;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--cl-dark);
+      padding: 4px 6px;
+    }
+
+    .cat-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .name-input {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 4px;
+      border-radius: 3px;
+    }
+
+    .name-input:not(:disabled) {
+      border-color: #94A3B8;
+      background: #FFFBEB;
+    }
+
+    select.work-sel {
+      padding: 2px 4px;
+      border: 1px solid var(--cl-border);
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: #FFFFFF;
+    }
+
+    .tip-val {
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .tip-val.active {
+      color: #065F46;
+      background: #ECFDF5;
+    }
+
+    tr.total-row td {
+      background: #FFF5F6;
+      color: var(--cl-red-dark);
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 5px 6px;
+    }
+
+    /* Footer */
+    .footer-sec {
+      padding: 0 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .comments-box label {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--cl-slate);
+      margin-bottom: 3px;
+    }
+
+    .comments-box textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 5px 7px;
+      border: 1px solid var(--cl-border);
+      border-radius: 5px;
+      font-size: 0.76rem;
+    }
+
+    .sig-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      padding-top: 22px;
+    }
+
+    .sig-line {
+      max-width: 360px;
+      border-top: 1.5px solid var(--cl-dark);
+      padding-top: 3px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--cl-slate);
+    }
+
+    /* PIN Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: #FFFFFF;
+      border-radius: 10px;
+      padding: 18px;
+      width: 100%;
+      max-width: 320px;
+      text-align: center;
+    }
+
+    .pin-input {
+      width: 100%;
+      font-size: 1.3rem;
+      letter-spacing: 8px;
+      text-align: center;
+      padding: 7px;
+      border: 2px solid var(--cl-border);
+      border-radius: 6px;
+      margin: 10px 0 6px;
+      font-weight: 700;
+    }
+
+    .pin-error { color: var(--cl-red); font-size: 0.74rem; min-height: 16px; margin-bottom: 6px; }
+    .modal-actions { display: flex; gap: 8px; }
+    .modal-actions button { flex: 1; }
+
+    /* A4 PORTRAIT PRINT */
+    @media print {
+      @page { size: A4 portrait; margin: 6mm; }
+      body { padding: 0; background: #FFFFFF; }
+      .sheet { box-shadow: none; border: 1px solid #CBD5E1; max-width: 100%; }
+      .toolbar, .btn-add, .btn-del, .col-del, .modal-backdrop { display: none !important; }
+      .name-input { border-color: transparent !important; background: transparent !important; color: #0F172A !important; }
+      select.work-sel { border: none !important; appearance: none; -webkit-appearance: none; background: transparent !important; font-weight: 700; }
+      th, td { padding: 2.5px 5px !important; font-size: 0.7rem !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="brand-strip">
+      <div class="brand-left">
+        <img src="./logo.png" alt="Town Lodge Bellville Logo"
+             onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='block';" />
+        <div id="logoFallback" class="brand-fallback">TOWN LODGE<br>BELLVILLE</div>
+        <div>
+          <div class="hotel-name">Town Lodge Hotel Bellville</div>
+          <div class="hotel-sub">Gratuities Distribution Sheet &bull; Shift 1 &amp; Shift 2 &bull; A4 Portrait</div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <button type="button" class="btn-lock" id="pinLockBtn" onclick="togglePinLock()">Duty Manager PIN: Locked</button>
+        <button type="button" class="btn-print" onclick="window.print()">Print PDF (A4 Portrait)</button>
+      </div>
+    </div>
+
+    <div class="meta-bar">
+      <div class="shift-box">
+        <label for="sheetDate">Date</label>
+        <input type="date" id="sheetDate" class="date-input" />
+      </div>
+      <div class="shift-box">
+        <label for="shift1Total">Shift 1 Grand Total (R)</label>
+        <div class="input-wrap">
+          <span class="prefix">R</span>
+          <input type="number" id="shift1Total" step="0.01" min="0" value="0.00" oninput="recalc()" />
+        </div>
+        <div class="round-note" id="shift1Note">0 working &bull; R 0.00</div>
+      </div>
+      <div class="shift-box">
+        <label for="shift2Total">Shift 2 Grand Total (R)</label>
+        <div class="input-wrap">
+          <span class="prefix">R</span>
+          <input type="number" id="shift2Total" step="0.01" min="0" value="0.00" oninput="recalc()" />
+        </div>
+        <div class="round-note" id="shift2Note">0 working &bull; R 0.00</div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:42%;">Staff / Attendance Name</th>
+            <th class="center" style="width:14%;">Shift 1</th>
+            <th class="right" style="width:15%;">Shift 1 Tip</th>
+            <th class="center" style="width:14%;">Shift 2</th>
+            <th class="right" style="width:15%;">Shift 2 Tip</th>
+            <th class="col-del" style="width:34px;"></th>
+          </tr>
+        </thead>
+        <tbody id="rosterBody"></tbody>
+        <tfoot>
+          <tr class="total-row">
+            <td>SHIFT SUBTOTALS</td>
+            <td class="center" id="s1Count">0</td>
+            <td class="right" id="s1Sum">R 0.00</td>
+            <td class="center" id="s2Count">0</td>
+            <td class="right" id="s2Sum">R 0.00</td>
+            <td class="col-del"></td>
+          </tr>
+          <tr class="total-row">
+            <td colspan="4">GRAND TOTAL (SHIFT 1 + SHIFT 2)</td>
+            <td class="right" id="grandTotal">R 0.00</td>
+            <td class="col-del"></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="footer-sec">
+      <div class="comments-box">
+        <label for="comments">Comments</label>
+        <textarea id="comments" placeholder="Notes, discrepancies, or handover remarks..."></textarea>
+      </div>
+      <div class="sig-grid">
+        <div class="sig-line">Duty Manager Signature</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Duty Manager PIN Modal -->
+  <div class="modal-backdrop" id="pinModal">
+    <div class="modal">
+      <h3>Duty Manager Authorization</h3>
+      <p style="font-size:0.76rem;color:#64748B;">Enter PIN to add, edit, or remove staff names.</p>
+      <input type="password" id="pinInput" class="pin-input" maxlength="4" inputmode="numeric" placeholder="••••" />
+      <div class="pin-error" id="pinError"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-add" onclick="closePin()">Cancel</button>
+        <button type="button" class="btn-print" onclick="verifyPin()">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DUTY_MANAGER_PIN = "1234";
+    const ROSTER_KEY = "cl_grandwest_gratuities_roster_v1";
+
+    const CATEGORIES = [
+      { id: "cl_chefs", label: "City Lodge Chefs" },
+      { id: "csg_chefs", label: "CSG Chefs" },
+      { id: "cl_waiters", label: "City Lodge Waiter / BAR" },
+      { id: "csg_waiters", label: "CSG Waiters" },
+      { id: "public_att", label: "Public Attendance" }
+    ];
+
+    let managerUnlocked = false;
+    let roster = loadRoster();
+
+    function loadRoster() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(ROSTER_KEY));
+        if (saved && typeof saved === "object") return saved;
+      } catch {}
+      const empty = {};
+      CATEGORIES.forEach(c => {
+        empty[c.id] = ["", "", ""];
+      });
+      return empty;
+    }
+
+    function saveRoster() {
+      localStorage.setItem(ROSTER_KEY, JSON.stringify(roster));
+    }
+
+    function formatCents(cents) {
+      return "R " + (cents / 100).toLocaleString("en-ZA", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function distributeCents(totalCents, count) {
+      const shares = new Array(count).fill(0);
+      if (count <= 0 || totalCents <= 0) return shares;
+      const base = Math.floor(totalCents / count);
+      const rem = totalCents % count;
+      for (let i = 0; i < count; i++) {
+        shares[i] = base + (i < rem ? 1 : 0);
+      }
+      return shares;
+    }
+
+    function renderRoster() {
+      const tbody = document.getElementById("rosterBody");
+      let html = "";
+
+      CATEGORIES.forEach(cat => {
+        const names = roster[cat.id] || [];
+        html += `
+          <tr class="cat-row">
+            <td colspan="6">
+              <div class="cat-inner">
+                <span>${cat.label}</span>
+                <button type="button" class="btn-add" onclick="addMember('${cat.id}')">+ Add</button>
+              </div>
+            </td>
+          </tr>
+        `;
+        names.forEach((name, idx) => {
+          html += `
+            <tr class="person-row" data-cat="${cat.id}" data-idx="${idx}">
+              <td>
+                <input type="text" class="name-input" value="${escapeAttr(name)}"
+                       placeholder="Enter name..." ${managerUnlocked ? "" : "disabled"}
+                       oninput="updateName('${cat.id}', ${idx}, this.value)" />
+              </td>
+              <td class="center">
+                <select class="work-sel s1-sel" onchange="recalc()">
+                  <option value="no">No</option>
+                  <option value="yes">Yes</option>
+                </select>
+              </td>
+              <td class="right tip-val s1-tip">R 0.00</td>
+              <td class="center">
+                <select class="work-sel s2-sel" onchange="recalc()">
+                  <option value="no">No</option>
+                  <option value="yes">Yes</option>
+                </select>
+              </td>
+              <td class="right tip-val s2-tip">R 0.00</td>
+              <td class="center col-del">
+                <button type="button" class="btn-del" onclick="removeMember('${cat.id}', ${idx})">×</button>
+              </td>
+            </tr>
+          `;
+        });
+      });
+
+      tbody.innerHTML = html;
+      recalc();
+    }
+
+    function escapeAttr(str) {
+      return String(str || "").replace(/"/g, "&quot;");
+    }
+
+    function updateName(catId, idx, val) {
+      if (!managerUnlocked) return;
+      roster[catId][idx] = val;
+      saveRoster();
+    }
+
+    function addMember(catId) {
+      if (!managerUnlocked) {
+        openPin();
+        return;
+      }
+      roster[catId].push("");
+      saveRoster();
+      renderRoster();
+    }
+
+    function removeMember(catId, idx) {
+      if (!managerUnlocked) {
+        openPin();
+        return;
+      }
+      roster[catId].splice(idx, 1);
+      saveRoster();
+      renderRoster();
+    }
+
+    function recalc() {
+      const rows = [...document.querySelectorAll("tr.person-row")];
+      const s1Indices = [];
+      const s2Indices = [];
+
+      rows.forEach((tr, i) => {
+        if (tr.querySelector(".s1-sel").value === "yes") s1Indices.push(i);
+        if (tr.querySelector(".s2-sel").value === "yes") s2Indices.push(i);
+      });
+
+      const s1Raw = parseFloat(document.getElementById("shift1Total").value) || 0;
+      const s2Raw = parseFloat(document.getElementById("shift2Total").value) || 0;
+      const s1Cents = Math.round(Math.max(0, s1Raw) * 100);
+      const s2Cents = Math.round(Math.max(0, s2Raw) * 100);
+
+      const s1Shares = distributeCents(s1Cents, s1Indices.length);
+      const s2Shares = distributeCents(s2Cents, s2Indices.length);
+
+      const s1Map = new Map();
+      s1Indices.forEach((rowIdx, k) => s1Map.set(rowIdx, s1Shares[k]));
+
+      const s2Map = new Map();
+      s2Indices.forEach((rowIdx, k) => s2Map.set(rowIdx, s2Shares[k]));
+
+      rows.forEach((tr, i) => {
+        const c1 = s1Map.get(i) || 0;
+        const c2 = s2Map.get(i) || 0;
+        const t1 = tr.querySelector(".s1-tip");
+        const t2 = tr.querySelector(".s2-tip");
+        t1.textContent = formatCents(c1);
+        t2.textContent = formatCents(c2);
+        t1.classList.toggle("active", c1 > 0);
+        t2.classList.toggle("active", c2 > 0);
+      });
+
+      const s1Sum = s1Shares.reduce((a, b) => a + b, 0);
+      const s2Sum = s2Shares.reduce((a, b) => a + b, 0);
+
+      document.getElementById("s1Count").textContent = String(s1Indices.length);
+      document.getElementById("s2Count").textContent = String(s2Indices.length);
+      document.getElementById("s1Sum").textContent = formatCents(s1Sum);
+      document.getElementById("s2Sum").textContent = formatCents(s2Sum);
+      document.getElementById("grandTotal").textContent = formatCents(s1Sum + s2Sum);
+
+      const rem1 = s1Indices.length ? (s1Cents % s1Indices.length) : 0;
+      const rem2 = s2Indices.length ? (s2Cents % s2Indices.length) : 0;
+      document.getElementById("shift1Note").textContent =
+        `${s1Indices.length} working` + (rem1 ? ` • ${rem1} get +1c` : "");
+      document.getElementById("shift2Note").textContent =
+        `${s2Indices.length} working` + (rem2 ? ` • ${rem2} get +1c` : "");
+    }
+
+    function togglePinLock() {
+      if (managerUnlocked) {
+        managerUnlocked = false;
+        updateLockBtn();
+        renderRoster();
+      } else {
+        openPin();
+      }
+    }
+
+    function updateLockBtn() {
+      const btn = document.getElementById("pinLockBtn");
+      btn.textContent = managerUnlocked ? "Duty Manager PIN: Unlocked" : "Duty Manager PIN: Locked";
+      btn.classList.toggle("unlocked", managerUnlocked);
+    }
+
+    function openPin() {
+      document.getElementById("pinInput").value = "";
+      document.getElementById("pinError").textContent = "";
+      document.getElementById("pinModal").classList.add("open");
+      setTimeout(() => document.getElementById("pinInput").focus(), 80);
+    }
+
+    function closePin() {
+      document.getElementById("pinModal").classList.remove("open");
+    }
+
+    function verifyPin() {
+      if (document.getElementById("pinInput").value.trim() === DUTY_MANAGER_PIN) {
+        managerUnlocked = true;
+        closePin();
+        updateLockBtn();
+        renderRoster();
+      } else {
+        document.getElementById("pinError").textContent = "Incorrect Duty Manager PIN.";
+      }
+    }
+
+    document.getElementById("pinInput").addEventListener("keydown", e => {
+      if (e.key === "Enter") verifyPin();
+      if (e.key === "Escape") closePin();
+    });
+
+    const now = new Date();
+    document.getElementById("sheetDate").value =
+      `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+
+    renderRoster();
+  </script>
+</body>
+</html>
