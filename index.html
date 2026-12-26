@@ -6,16 +6,18 @@
   <title>Gratuities Sheet — Town Lodge Bellville</title>
   <style>
     :root {
-      --tl-blue: #3B3FB6;
-      --tl-blue-dark: #26296A;
-      --tl-dark: #1E293B;
-      --tl-slate: #475569;
-      --tl-muted: #64748B;
-      --tl-bg: #F1F5F9;
+      --tl-electric: #3B3FB6;
+      --tl-afterwork: #26296A;
+      --tl-island: #92DCE3;
+      --tl-cocoa: #F5F7BE;
+      --tl-dark: #26296A;
+      --tl-slate: #3B3FB6;
+      --tl-muted: #5A6094;
+      --tl-bg: #EEF9FA;
       --tl-card: #FFFFFF;
-      --tl-border: #CBD5E1;
-      --tl-soft: #F8FAFC;
-      --tl-group: #E2E8F0;
+      --tl-border: #8EC7CE;
+      --tl-soft: #F7FDE8;
+      --tl-group: #E4F5F7;
     }
 
     @page {
@@ -41,10 +43,10 @@
     .sheet {
       max-width: 860px;
       margin: 0 auto;
-      background: var(--cl-card);
-      border: 1px solid var(--cl-border);
+      background: var(--tl-card);
+      border: 1px solid var(--tl-border);
       border-radius: 10px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 8px 24px rgba(38, 41, 106, 0.12);
       overflow: hidden;
     }
 
@@ -55,7 +57,7 @@
       justify-content: space-between;
       gap: 10px;
       padding: 9px 14px;
-      border-bottom: 3px solid var(--cl-red);
+      border-bottom: 3px solid var(--tl-electric);
       background: #FFFFFF;
       flex-wrap: wrap;
     }
@@ -75,8 +77,8 @@
 
     .brand-fallback {
       display: none;
-      background: var(--cl-red);
-      color: #FFFFFF;
+      background: var(--tl-electric);
+      color: var(--tl-cocoa);
       font-weight: 800;
       font-size: 0.65rem;
       line-height: 1.1;
@@ -85,8 +87,8 @@
       text-align: center;
     }
 
-    .hotel-name { font-size: 0.96rem; font-weight: 800; }
-    .hotel-sub { font-size: 0.7rem; color: var(--cl-muted); }
+    .hotel-name { font-size: 0.96rem; font-weight: 800; color: var(--tl-afterwork); }
+    .hotel-sub { font-size: 0.7rem; color: var(--tl-muted); }
 
     .toolbar {
       display: flex;
@@ -104,12 +106,12 @@
       cursor: pointer;
     }
 
-    .btn-print { background: var(--cl-red); color: #FFFFFF; }
-    .btn-print:hover { background: var(--cl-red-dark); }
-    .btn-lock { background: #0F172A; color: #FFFFFF; }
-    .btn-lock.unlocked { background: #0F766E; }
-    .btn-add { background: #E2E8F0; color: var(--cl-dark); padding: 2px 7px; font-size: 0.68rem; }
-    .btn-del { background: #FEE2E2; color: #991B1B; padding: 2px 6px; font-size: 0.66rem; }
+    .btn-print { background: var(--tl-electric); color: #FFFFFF; }
+    .btn-print:hover { background: var(--tl-afterwork); }
+    .btn-lock { background: var(--tl-afterwork); color: var(--tl-cocoa); }
+    .btn-lock.unlocked { background: #1B7A84; color: #FFFFFF; }
+    .btn-add { background: var(--tl-island); color: var(--tl-afterwork); padding: 2px 7px; font-size: 0.68rem; }
+    .btn-del { background: var(--tl-cocoa); color: var(--tl-afterwork); border: 1px solid var(--tl-electric); padding: 2px 6px; font-size: 0.66rem; }
 
     /* Meta & Shift Totals */
     .meta-bar {
@@ -117,12 +119,12 @@
       grid-template-columns: 1fr 1fr 1fr;
       gap: 8px;
       padding: 8px 14px;
-      background: var(--cl-soft);
-      border-bottom: 1px solid var(--cl-border);
+      background: var(--tl-soft);
+      border-bottom: 1px solid var(--tl-border);
     }
 
     .shift-box {
-      border: 1px solid var(--cl-border);
+      border: 1px solid var(--tl-border);
       border-radius: 6px;
       padding: 6px 8px;
       background: #FFFFFF;
@@ -133,21 +135,22 @@
       font-size: 0.67rem;
       font-weight: 800;
       text-transform: uppercase;
-      color: var(--cl-slate);
+      color: var(--tl-slate);
       margin-bottom: 3px;
     }
 
     .input-wrap {
       display: flex;
       align-items: center;
-      border: 1px solid var(--cl-border);
+      border: 1px solid var(--tl-border);
       border-radius: 5px;
       overflow: hidden;
     }
 
     .prefix {
       padding: 4px 7px;
-      background: #E2E8F0;
+      background: var(--tl-group);
+      color: var(--tl-afterwork);
       font-weight: 800;
       font-size: 0.78rem;
     }
@@ -160,22 +163,24 @@
       font-size: 0.84rem;
       font-weight: 700;
       text-align: right;
+      color: var(--tl-afterwork);
     }
 
     .date-input {
       width: 100%;
       padding: 5px 7px;
-      border: 1px solid var(--cl-border);
+      border: 1px solid var(--tl-border);
       border-radius: 5px;
       font-size: 0.8rem;
       font-weight: 700;
       background: #FFFFFF;
+      color: var(--tl-afterwork);
     }
 
     .round-note {
       margin-top: 3px;
       font-size: 0.63rem;
-      color: var(--cl-muted);
+      color: var(--tl-muted);
     }
 
     /* Table */
@@ -189,12 +194,12 @@
     }
 
     th {
-      background: var(--cl-dark);
+      background: var(--tl-afterwork);
       color: #FFFFFF;
       font-size: 0.69rem;
       text-transform: uppercase;
       padding: 5px 6px;
-      border: 1px solid var(--cl-dark);
+      border: 1px solid var(--tl-afterwork);
       text-align: left;
     }
 
@@ -203,17 +208,17 @@
 
     td {
       padding: 3px 6px;
-      border: 1px solid #CBD5E1;
+      border: 1px solid var(--tl-border);
       font-size: 0.75rem;
       vertical-align: middle;
     }
 
     tr.cat-row td {
-      background: var(--cl-group);
+      background: var(--tl-group);
       font-weight: 800;
       font-size: 0.72rem;
       text-transform: uppercase;
-      color: var(--cl-dark);
+      color: var(--tl-afterwork);
       padding: 4px 6px;
     }
 
@@ -231,20 +236,22 @@
       font-weight: 600;
       padding: 2px 4px;
       border-radius: 3px;
+      color: var(--tl-afterwork);
     }
 
     .name-input:not(:disabled) {
-      border-color: #94A3B8;
-      background: #FFFBEB;
+      border-color: var(--tl-electric);
+      background: var(--tl-cocoa);
     }
 
     select.work-sel {
       padding: 2px 4px;
-      border: 1px solid var(--cl-border);
+      border: 1px solid var(--tl-border);
       border-radius: 4px;
       font-size: 0.72rem;
       font-weight: 700;
       background: #FFFFFF;
+      color: var(--tl-afterwork);
     }
 
     .tip-val {
@@ -253,13 +260,13 @@
     }
 
     .tip-val.active {
-      color: #065F46;
-      background: #ECFDF5;
+      color: var(--tl-afterwork);
+      background: var(--tl-island);
     }
 
     tr.total-row td {
-      background: #FFF5F6;
-      color: var(--cl-red-dark);
+      background: var(--tl-cocoa);
+      color: var(--tl-afterwork);
       font-weight: 800;
       font-size: 0.8rem;
       padding: 5px 6px;
@@ -278,7 +285,7 @@
       font-size: 0.68rem;
       font-weight: 800;
       text-transform: uppercase;
-      color: var(--cl-slate);
+      color: var(--tl-slate);
       margin-bottom: 3px;
     }
 
@@ -286,9 +293,10 @@
       width: 100%;
       min-height: 44px;
       padding: 5px 7px;
-      border: 1px solid var(--cl-border);
+      border: 1px solid var(--tl-border);
       border-radius: 5px;
       font-size: 0.76rem;
+      color: var(--tl-afterwork);
     }
 
     .sig-grid {
@@ -299,19 +307,19 @@
 
     .sig-line {
       max-width: 360px;
-      border-top: 1.5px solid var(--cl-dark);
+      border-top: 1.5px solid var(--tl-afterwork);
       padding-top: 3px;
       font-size: 0.7rem;
       font-weight: 700;
       text-transform: uppercase;
-      color: var(--cl-slate);
+      color: var(--tl-slate);
     }
 
     /* PIN Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(38, 41, 106, 0.55);
       display: none;
       align-items: center;
       justify-content: center;
@@ -323,6 +331,7 @@
 
     .modal {
       background: #FFFFFF;
+      border: 2px solid var(--tl-electric);
       border-radius: 10px;
       padding: 18px;
       width: 100%;
@@ -330,19 +339,22 @@
       text-align: center;
     }
 
+    .modal h3 { color: var(--tl-afterwork); }
+
     .pin-input {
       width: 100%;
       font-size: 1.3rem;
       letter-spacing: 8px;
       text-align: center;
       padding: 7px;
-      border: 2px solid var(--cl-border);
+      border: 2px solid var(--tl-border);
       border-radius: 6px;
       margin: 10px 0 6px;
       font-weight: 700;
+      color: var(--tl-afterwork);
     }
 
-    .pin-error { color: var(--cl-red); font-size: 0.74rem; min-height: 16px; margin-bottom: 6px; }
+    .pin-error { color: var(--tl-electric); font-weight: 700; font-size: 0.74rem; min-height: 16px; margin-bottom: 6px; }
     .modal-actions { display: flex; gap: 8px; }
     .modal-actions button { flex: 1; }
 
@@ -350,9 +362,9 @@
     @media print {
       @page { size: A4 portrait; margin: 6mm; }
       body { padding: 0; background: #FFFFFF; }
-      .sheet { box-shadow: none; border: 1px solid #CBD5E1; max-width: 100%; }
+      .sheet { box-shadow: none; border: 1px solid var(--tl-border); max-width: 100%; }
       .toolbar, .btn-add, .btn-del, .col-del, .modal-backdrop { display: none !important; }
-      .name-input { border-color: transparent !important; background: transparent !important; color: #0F172A !important; }
+      .name-input { border-color: transparent !important; background: transparent !important; color: var(--tl-afterwork) !important; }
       select.work-sel { border: none !important; appearance: none; -webkit-appearance: none; background: transparent !important; font-weight: 700; }
       th, td { padding: 2.5px 5px !important; font-size: 0.7rem !important; }
     }
@@ -366,7 +378,7 @@
              onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='block';" />
         <div id="logoFallback" class="brand-fallback">TOWN LODGE<br>BELLVILLE</div>
         <div>
-          <div class="hotel-name">Town Lodge Hotel Bellville</div>
+          <div class="hotel-name">Town Lodge Bellville</div>
           <div class="hotel-sub">Gratuities Distribution Sheet &bull; Shift 1 &amp; Shift 2 &bull; A4 Portrait</div>
         </div>
       </div>
@@ -446,7 +458,7 @@
   <div class="modal-backdrop" id="pinModal">
     <div class="modal">
       <h3>Duty Manager Authorization</h3>
-      <p style="font-size:0.76rem;color:#64748B;">Enter PIN to add, edit, or remove staff names.</p>
+      <p style="font-size:0.76rem;color:#5A6094;">Enter PIN to add, edit, or remove staff names.</p>
       <input type="password" id="pinInput" class="pin-input" maxlength="4" inputmode="numeric" placeholder="••••" />
       <div class="pin-error" id="pinError"></div>
       <div class="modal-actions">
@@ -458,12 +470,12 @@
 
   <script>
     const DUTY_MANAGER_PIN = "1234";
-    const ROSTER_KEY = "cl_grandwest_gratuities_roster_v1";
+    const ROSTER_KEY = "tl_bellville_gratuities_roster_v1";
 
     const CATEGORIES = [
-      { id: "cl_chefs", label: "City Lodge Chefs" },
+      { id: "tl_chefs", label: "Town Lodge Chefs" },
       { id: "csg_chefs", label: "CSG Chefs" },
-      { id: "cl_waiters", label: "City Lodge Waiter / BAR" },
+      { id: "tl_waiters", label: "Town Lodge Waiter / BAR" },
       { id: "csg_waiters", label: "CSG Waiters" },
       { id: "public_att", label: "Public Attendance" }
     ];
